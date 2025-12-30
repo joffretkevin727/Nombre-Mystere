@@ -9,6 +9,20 @@
 
 <body>
     <h1>Nombre Mystere</h1>
+    <form action="/nombremystere" method="POST">
+    <p>
+        Nombre minimum : 
+        <input type="number" step="any" min="0" name="valeur1" placeholder=" " required>
+        <span class="error-msg">Nombre invalide : uniquement supérieur ou égal à 0</span>
+    </p>
+    
+    <p>
+        Nombre maximum : 
+        <input type="number" step="any" min="0" name="valeur2" placeholder=" " required>
+        <span class="error-msg">Nombre invalide : uniquement supérieur ou égal à 0</span>
+    </p>
+    <button type="submit">Envoyer</button>
+    </form>
 </body>
 
 </html>

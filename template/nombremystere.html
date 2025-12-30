@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu du Nombre Mystère</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+    <h1>Devinez le nombre !</h1>
+
+    {{if .MsgHint}}
+    <p class="hint"><strong>{{.MsgHint}}</strong></p>
+    <p>Nombre d'essais : {{.Count}}</p>
+    {{end}}
+
+    {{if ne .MsgHint "Bravo ! Vous avez trouvé le nombre."}}
+    <form action="/nombremystere" method="POST">
+        <p>
+            Entrez votre proposition :
+            <input type="number" name="essai" min="{{.Min}}" max="{{.Max}}" required autofocus>
+        </p>
+        <button type="submit">Vérifier</button>
+    </form>
+    {{else}}
+    <p><a href="/home">Rejouer avec de nouvelles bornes</a></p>
+    {{end}}
+</body>
+
+</html>

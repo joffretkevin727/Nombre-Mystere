@@ -11,7 +11,7 @@ func New() *http.ServeMux {
 
 	//------------------- ROUTES -----------------------
 	mux.HandleFunc("/home", controller.Home)
-	mux.HandleFunc("/quiz", controller.Quiz)
+	mux.HandleFunc("/nombremystere", controller.NumberRandom)
 	//--------------------------------------------------
 	//-------------------- CSS -------------------------
 	fileServer := http.FileServer(http.Dir("static"))
